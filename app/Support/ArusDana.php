@@ -5,6 +5,7 @@ namespace App\Support;
 use App\Models\Disbursement;
 use App\Models\Donation;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 
 class ArusDana
 {
@@ -68,15 +69,20 @@ class ArusDana
      */
     protected static function hourly(): array
     {
+        $hourExpression = match (DB::connection()->getDriverName()) {
+            'pgsql' => "to_char(created_at, 'HH24')",
+            default => "strftime('%H', created_at)",
+        };
+
         $masuk = Donation::approved()
             ->whereDate('created_at', today())
-            ->selectRaw("CAST(strftime('%H', created_at) AS INTEGER) as h, sum(amount) as total")
+            ->selectRaw("CAST({$hourExpression} AS INTEGER) as h, sum(amount) as total")
             ->groupBy('h')
             ->pluck('total', 'h');
 
         $keluar = Disbursement::query()
             ->whereDate('created_at', today())
-            ->selectRaw("CAST(strftime('%H', created_at) AS INTEGER) as h, sum(amount) as total")
+            ->selectRaw("CAST({$hourExpression} AS INTEGER) as h, sum(amount) as total")
             ->groupBy('h')
             ->pluck('total', 'h');
 

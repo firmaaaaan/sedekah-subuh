@@ -18,6 +18,7 @@
 /public/storage
 /storage/*.key
 /storage/pail
+/.vercel
 /vendor
 Homestead.json
 Homestead.yaml

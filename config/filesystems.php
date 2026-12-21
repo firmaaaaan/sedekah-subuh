@@ -39,12 +39,13 @@ return [
         ],
 
         'public' => [
-            'driver' => 'local',
+            'driver' => env('PUBLIC_DISK_DRIVER', 'local'),
             'root' => storage_path('app/public'),
             'url' => '/storage',
             'visibility' => 'public',
             'throw' => false,
             'report' => false,
+            'token' => env('BLOB_READ_WRITE_TOKEN'),
         ],
 
         's3' => [
