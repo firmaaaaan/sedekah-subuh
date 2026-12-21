@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\Donation;
 use App\Models\Setting;
+use App\Support\NeonPostgresConnector;
 use App\Support\VercelBlob\VercelBlobAdapter;
 use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Support\Facades\Storage;
@@ -18,7 +19,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->bind('db.connector.pgsql', NeonPostgresConnector::class);
     }
 
     /**
